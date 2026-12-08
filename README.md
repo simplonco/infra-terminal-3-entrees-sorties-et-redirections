@@ -10,7 +10,7 @@ Ces concepts seront mis en pratique, d'abord via des commandes d'affichage. Puis
 
 Dans cette ressource, on évoque Unix, qui a donné naissance à des systèmes tels que Linux et MacOS. Garde à l'esprit que, quand on parle de fonctionnalités ou de commandes Unix, c'est juste pour indiquer que celles-ci existaient dans le système Unix originel, et ne sont pas spécifiques à Linux : elles sont par exemple nativement disponibles sur MacOS.
 
-#### Objectifs
+## Objectifs
 
 - Comprendre les entrées/sorties
 - Commandes d'affichage
@@ -19,7 +19,7 @@ Dans cette ressource, on évoque Unix, qui a donné naissance à des systèmes t
 
 ---
 
-### Entrées/sorties
+## Entrées/sorties
 
 Les termes d'entrée et de sortie sont courants en informatique, et pas seulement dans le monde Unix/Linux.
 
@@ -42,7 +42,7 @@ Les terminaux matériels tels que le DEC VT100 ci-dessous étaient équipés d'u
 
 ---
 
-### Commandes d'affichage
+## Commandes d'affichage
 
 > On va voir beaucoup de commandes dans cette ressource. Si tu te souviens du nom d'une commande, mais pas de comment l'utiliser, tu peux utiliser les "pages de manuel" : tape `man commande` pour obtenir de l'aide sur `commande` (par exemple `man ls`). Pour quitter, utilise la touche **q**.
 
@@ -83,7 +83,7 @@ Des aide-mémoires en une page, l'un couvrant Linux en général, et l'autre plu
 
 ---
 
-### Rediriger la sortie d'une commande
+## Rediriger la sortie d'une commande
 
 Certaines commandes Unix font leur travail silencieusement, comme `cp` ou `mv`, qui ne produisent pas d'affichage quand elles réussissent.
 
@@ -91,7 +91,7 @@ Les autres affichent leurs résultats sur la "sortie standard", l'écran. Mais o
 
 Unix fournit pour cela des mécanismes de _redirection des entrées-sorties_.
 
-#### Rediriger vers un fichier
+### Rediriger vers un fichier
 
 Essaie cette commande, dont la 1ère partie devrait t'être familière (`ls` = lister le contenu d'un répertoire, `~` = répertoire personnel) :
 
@@ -107,7 +107,7 @@ C'est dû à l'utilisation du symbole `>` : au lieu d'être affiché sur la sort
 
 Petit exercice : vérifie la présence du fichier `home-contents.txt` avec `ls`, puis affiche-le, et enfin supprime-le.
 
-#### Rendre une commande silencieuse
+### Rendre une commande silencieuse
 
 > **Attention**, la commande suivante ne fonctionnera pas sous Windows, même avec Git Bash !
 
@@ -117,7 +117,7 @@ Il peut arriver qu'on ait besoin d'exécuter une commande, sans que celle-ci pro
 ls / > /dev/null
 ```
 
-#### Sortie d'erreur
+### Sortie d'erreur
 
 Essaie de rediriger la sortie d'un `cat` sur un fichier inexistant vers un fichier, par exemple :
 
@@ -153,11 +153,11 @@ cat /foo 2> /dev/null
 
 ---
 
-### Entrées
+## Entrées
 
 Nombre de commandes Unix sont faites pour traiter des données fournies en entrée. Tu vas voir ici plusieurs exemples : `cat`, `wc`, `sort`, `grep`.
 
-#### Saisir avec `cat`
+### Saisir avec `cat`
 
 Comme tu l'as déjà vu, `cat` permet d'afficher du contenu sur la sortie standard. Ce contenu peut tout aussi bien provenir d'un fichier que de l'"entrée standard", c'est-à-dire du clavier. Il n'y a qu'une entrée, l'entrée standard _stdin_, portant le numéro 0.
 
@@ -167,19 +167,19 @@ Le terminal semble se bloquer : faute de lui avoir fourni un fichier d'entrée, 
 
 Petit exercice : lance `cat > languages.txt`, saisis quelques langages de programmation (PHP, Java, JavaScript, Python, _etc._), chacun sur une ligne, et enfin interromps la saisie. Tu constateras que les lignes que tu saisis ne sont plus répétées : c'est normal, tu as redirigé la sortie de `cat`. Tu peux d'ailleurs afficher le fichier ainsi créé, toujours avec `cat` ! Garde ce fichier pour tester la commande suivante...
 
-#### Compter avec `wc`
+### Compter avec `wc`
 
 Si dans la vie courante, WC peut-être assimilé à une "sortie standard", dans le monde Unix, `wc` permet de compter les lignes, mots et/ou caractères d'une chaîne d'entrée. Tu peux l'appliquer à un fichier : `wc languages.txt` affichera respectivement le nombre de lignes, de mots et de caractères contenus dans le fichier.
 
 Lance ensuite `wc` sans option ni nom de fichier : comme pour `cat`, le terminal semble se bloquer, ce qui signifie une attente de saisie. Saisis quelques mots, n'hésite pas à passer à la ligne, puis termine la saisie avec Ctrl+D : `wc` affiche le compte de ce que tu lui as entré.
 
-#### Trier avec `sort`
+### Trier avec `sort`
 
 Tu peux appliquer `sort` sur un fichier : `sort languages.txt` t'affichera la liste des langages saisie précédemment, triée par ordre alphabétique.
 
 Teste `sort` sans argument, puis saisis par exemple un prénom par ligne, sans ordre particulier, puis interromps la saisie pour obtenir la liste triée.
 
-#### Filtrer avec `grep`
+### Filtrer avec `grep`
 
 `grep` permet de filtrer une entrée, pour ne garder que les lignes contenant un certain "motif" : par exemple une chaîne de caractères.
 
@@ -189,7 +189,7 @@ Toutes les lignes saisies contenant `Java` sont dupliquées à l'écran : `grep`
 
 `grep`, comme les commandes précédentes, peut travailler sur un fichier.
 
-#### Rediriger une entrée
+### Rediriger une entrée
 
 Certaines commandes telles que `cat` ou `sort` peuvent directement agir sur un fichier donné en argument.
 
@@ -205,7 +205,7 @@ Il y a peu de différences avec `wc languages.txt`, mais il est important d'au m
 
 ---
 
-### Les "tubes" Unix
+## Les "tubes" Unix
 
 Tout ce que tu viens de voir amène à l'un des aspects qui rendent le shell aussi puissant : la possibilité de combiner plusieurs commandes Unix, grâce au mécanisme de "tubes" (_pipes_ en anglais).
 
@@ -219,7 +219,7 @@ Le "pipe" ou tube est matérialisé par la barre verticale `|` (qu'on appelle, d
 
 Des exemples devraient t'aider à comprendre.
 
-#### Filtrer et compter les prénoms
+### Filtrer et compter les prénoms
 
 Télécharge ce fichier issu d'une [plate-forme open data](https://www.data.gouv.fr/fr/datasets/liste-de-prenoms/), via l'une de ces deux commandes :
 
@@ -257,7 +257,7 @@ grep "f;french" < Prenoms.csv | wc -l
 
 - Le caractère pipe `|` redirige la sortie de `grep` comme entrée pour `wc`.
 
-#### Concaténer, trier, et écrire le résultat dans un fichier
+### Concaténer, trier, et écrire le résultat dans un fichier
 
 On souhaite, à partir du fichier `Prenoms.csv`, trouver tous les prénoms correspondant aux pays scandinaves (Suède, Norvège, Danemark), et les trier en ordre alphabétique.
 
